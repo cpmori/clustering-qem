@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# In[1]:
-
 
 import numpy as np
 import pandas as pd
@@ -20,8 +18,6 @@ from qiskit.visualization import plot_histogram
 
 
 # #### **Noisy quantum circuit simulation and data formatting**
-
-# In[2]:
 
 
 def generate_noisy_quantum_circuit(n, K, depth, shots=1000, use_machine=True, depolarizing_amplitude=0.05):
@@ -101,13 +97,9 @@ def generate_data_store_csv(n, K, depth, iter=1, shots=1000, use_machine=True, f
 
 # #### **Data Generation Loops**
 
-# In[ ]:
-
 
 np.random.seed(38)
 
-
-# In[ ]:
 
 
 import os 
@@ -118,18 +110,17 @@ n_vals = [8]
 K_vals = [2, 4, 6, 8]
 depth_vals = [500, 600, 700, 800]
 
-for n in n_vals:
-    for K in K_vals:
-        for depth in depth_vals:
-            for i in range(15):
-                generate_data_store_csv(n, K, depth, iter=i, shots=10000, folder=folder)
-                print('.', end='')
-        print('')
-    print(f"n = {n} complete")
-print("Phew, finally done!")
+from tqdm import tqdm
 
+total_runs = len(n_vals) * len(K_vals) * len(depth_vals) * 15
 
-# In[ ]:
+with tqdm(total=total_runs, desc="Generating data") as pbar:
+    for n in n_vals:
+        for K in K_vals:
+            for depth in depth_vals:
+                for i in range(15):
+                    generate_data_store_csv(n, K, depth, iter=i, shots=10000, folder=folder)
+                    pbar.update(1)
 
 
 
