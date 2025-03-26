@@ -279,7 +279,7 @@ folder="./data/noisy_circuit_data_chris_march25/"
 os.makedirs(folder, exist_ok=True)  # Create directory if it does not exist
 
 n_vals = [12]
-K_vals = [6]
+K_vals = [4]
 depth_vals = [500, 600, 700, 800]
 
 from tqdm import tqdm
