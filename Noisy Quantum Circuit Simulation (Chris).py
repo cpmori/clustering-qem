@@ -21,7 +21,7 @@ from qiskit.transpiler.basepasses import TransformationPass
 from qiskit.quantum_info import Operator, pauli_basis
 from qiskit.circuit.library import ECRGate, RZGate, SXGate, XGate, IGate, Reset
 
-
+backend = QiskitRuntimeService().backend("ibm_brisbane")
 # #### **Noisy quantum circuit simulation and data formatting**
 
 
