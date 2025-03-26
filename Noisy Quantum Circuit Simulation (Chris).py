@@ -291,7 +291,7 @@ with tqdm(total=total_runs, desc="Generating data") as pbar:
         for K in K_vals:
             for depth in depth_vals:
                 for i in range(15):
-                    generate_data_store_csv(n, K, depth, iter=i, shots=10000, folder=folder)
+                    generate_data_store_csv(n, K, depth, backend, iter=i, shots=10000, folder=folder)
                     pbar.update(1)
 
 
