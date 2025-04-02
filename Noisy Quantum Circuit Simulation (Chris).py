@@ -275,7 +275,7 @@ np.random.seed(38)
 
 
 import os 
-folder="./data/noisy_circuit_data_chris_march25/"
+folder="./data/noisy_circuit_data_chris_april2/"
 os.makedirs(folder, exist_ok=True)  # Create directory if it does not exist
 
 n_vals = [14]
